@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: geek-battle-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PLAYER1_PIN
+        sync: false
+      - key: PLAYER2_PIN
+        sync: false
